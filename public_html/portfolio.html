@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){
+            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+            m[i].l=1*new Date();
+            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=107096293', 'ym');
+        ym(107096293, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/107096293" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika counter -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <!-- SEO Meta -->
+    <title>Портфолио работ — выполненные проекты | Альпсила</title>
+    <meta name="description" content="Портфолио выполненных проектов компании Альпсила. Мытьё фасадов, герметизация швов, утепление, покраска — более 2400 объектов в Москве. Фото и описания реальных проектов.">
+    <meta name="keywords" content="портфолио промышленный альпинизм, выполненные работы, высотные работы фото, промышленные альпинисты проекты, альпсила портфолио">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Альпсила">
+
+    <!-- GEO Meta -->
+    <meta name="geo.region" content="RU-MOW">
+    <meta name="geo.placename" content="Москва">
+    <meta name="geo.position" content="55.7558;37.6173">
+    <meta name="ICBM" content="55.7558, 37.6173">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Портфолио работ — выполненные проекты | Альпсила">
+    <meta property="og:description" content="Более 2400 выполненных проектов по промышленному альпинизму в Москве. Фото и описания реальных объектов.">
+    <meta property="og:url" content="https://alpsila.ru/portfolio.html">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:site_name" content="Альпсила">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://alpsila.ru/portfolio.html">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" href="фавикон.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- JSON-LD BreadcrumbList -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Главная",
+                "item": "https://alpsila.ru/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Портфолио",
+                "item": "https://alpsila.ru/portfolio.html"
+            }
+        ]
+    }
+    </script>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .portfolio-card {
+            background: var(--card-bg, #1a1a2e);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .portfolio-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .portfolio-card-image {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+        }
+        .portfolio-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .portfolio-card:hover .portfolio-card-image img {
+            transform: scale(1.05);
+        }
+        .portfolio-card-body {
+            padding: 1.5rem;
+        }
+        .portfolio-card-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary, #fff);
+        }
+        .portfolio-card-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+        }
+        .portfolio-card-meta span {
+            font-size: 0.9rem;
+            color: var(--text-muted, #8a8aa0);
+        }
+        .portfolio-card-meta strong {
+            color: var(--accent, #00b4d8);
+        }
+        .portfolio-card-desc {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-secondary, #b0b0c0);
+        }
+        .portfolio-card-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(0, 180, 216, 0.15);
+            color: var(--accent, #00b4d8);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+        .portfolio-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+            padding: 3rem 0;
+        }
+        .portfolio-stat-item h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent, #00b4d8);
+            margin-bottom: 0.5rem;
+        }
+        .portfolio-stat-item p {
+            font-size: 1rem;
+            color: var(--text-muted, #8a8aa0);
+        }
+        @media (max-width: 768px) {
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            .portfolio-stat-item h3 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ========== HEADER ========== -->
+    <header class="header" id="header" role="banner">
+        <div class="header-main">
+            <div class="container">
+                <a href="/" class="logo" aria-label="Альпсила — главная">
+                    <div class="logo-icon"><img src="images/logo-header-transparent.png" alt="Альпсила логотип"></div>
+                    <div class="logo-text">
+                        <div class="logo-name">Альпсила</div>
+                        <div class="logo-tagline">Промышленный альпинизм</div>
+                    </div>
+                </a>
+                <nav class="nav" role="navigation" aria-label="Основная навигация">
+                    <div class="nav-dropdown">
+                        <a href="#services" class="nav-link">Услуги <span class="dropdown-arrow">▼</span></a>
+                        <div class="dropdown-menu">
+                            <a href="uslugi/germetizaciya-shvov.html" class="dropdown-item">Герметизация швов</a>
+                            <a href="uslugi/moyka-okon.html" class="dropdown-item">Мойка окон на высоте</a>
+                            <a href="uslugi/remont-ostekleniya.html" class="dropdown-item">Ремонт остекления</a>
+                            <a href="uslugi/kondicionery.html" class="dropdown-item">Работы с кондиционерами</a>
+                            <a href="uslugi/raboty-s-gruzami.html" class="dropdown-item">Работы с грузами</a>
+                            <a href="uslugi/fasadnye-raboty.html" class="dropdown-item">Фасадные работы</a>
+                            <a href="uslugi/montazh-metallokonstrukcij.html" class="dropdown-item">Монтаж металлоконструкций</a>
+                            <a href="uslugi/demontazhnye-raboty.html" class="dropdown-item">Демонтажные работы</a>
+                            <a href="uslugi/pokraska-metallokonstrukcij.html" class="dropdown-item">Покраска металлоконструкций</a>
+                            <a href="uslugi/uteplenie-fasadov.html" class="dropdown-item">Утепление фасадов</a>
+                            <a href="uslugi/krovelnye-raboty.html" class="dropdown-item">Кровельные работы</a>
+                            <a href="uslugi/zimnee-obsluzhivanie.html" class="dropdown-item">Зимнее обслуживание</a>
+                            <a href="uslugi/specraboty.html" class="dropdown-item">Спецработы</a>
+                            <a href="uslugi/montazh-reklamy.html" class="dropdown-item">Монтаж рекламы</a>
+                            <a href="uslugi/arhitekturnaya-podsvetka.html" class="dropdown-item">Архитектурная подсветка</a>
+                        </div>
+                    </div>
+                    <a href="portfolio.html" class="nav-link">Портфолио</a>
+                    <a href="#pricing" class="nav-link">Цены</a>
+                    <a href="#reviews" class="nav-link">Отзывы</a>
+                    <a href="blog/" class="nav-link">Блог</a>
+                    <a href="licenzii.html" class="nav-link">Лицензии</a>
+                    <a href="#contacts" class="nav-link">Контакты</a>
+                </nav>
+                <div class="header-phone">
+                    <a href="tel:+79952069193">+7 (995) 206-91-93</a>
+                    <small>Бесплатная консультация</small>
+                </div>
+                <a href="#contacts" class="btn btn-primary btn-header mobile-cta">Заказать звонок</a>
+                <button class="burger" id="burger" aria-label="Меню">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-links">
+            <a href="/#services" onclick="closeMobileNav()">Услуги</a>
+            <a href="uslugi/germetizaciya-shvov.html" onclick="closeMobileNav()" style="font-size:1rem;color:var(--text-muted);">— Герметизация швов</a>
+            <a href="uslugi/moyka-okon.html" onclick="closeMobileNav()" style="font-size:1rem;color:var(--text-muted);">— Мойка окон</a>
+            <a href="uslugi/fasadnye-raboty.html" onclick="closeMobileNav()" style="font-size:1rem;color:var(--text-muted);">— Фасадные работы</a>
+            <a href="uslugi/uteplenie-fasadov.html" onclick="closeMobileNav()" style="font-size:1rem;color:var(--text-muted);">— Утепление фасадов</a>
+            <a href="uslugi/pokraska-metallokonstrukcij.html" onclick="closeMobileNav()" style="font-size:1rem;color:var(--text-muted);">— Покраска</a>
+            <a href="uslugi/krovelnye-raboty.html" onclick="closeMobileNav()" style="font-size:1rem;color:var(--text-muted);">— Кровельные работы</a>
+            <a href="portfolio.html" onclick="closeMobileNav()">Портфолио</a>
+            <a href="/#pricing" onclick="closeMobileNav()">Цены</a>
+            <a href="/#reviews" onclick="closeMobileNav()">Отзывы</a>
+            <a href="blog/" onclick="closeMobileNav()">Блог</a>
+            <a href="licenzii.html" onclick="closeMobileNav()">Лицензии</a>
+            <a href="/#contacts" onclick="closeMobileNav()">Контакты</a>
+            <div class="mobile-nav-phone">
+                <a href="tel:+79952069193">+7 (995) 206-91-93</a>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <div class="container">
+                <a href="/">Главная</a> &raquo;
+                <span>Портфолио</span>
+            </div>
+        </div>
+
+        <!-- ========== HERO ========== -->
+        <section class="service-hero">
+            <div class="container">
+                <div class="service-hero-content">
+                    <h1>Портфолио выполненных проектов</h1>
+                    <p class="service-hero-subtitle">За 14 лет работы мы выполнили более 2400 проектов по промышленному альпинизму в Москве и Московской области. Каждый объект — это наша репутация, поэтому мы работаем на результат.</p>
+                    <div class="service-hero-buttons">
+                        <a href="tel:+79952069193" class="btn btn-primary">Обсудить проект</a>
+                        <a href="#portfolio-grid" class="btn btn-outline">Смотреть работы</a>
+                    </div>
+                </div>
+                <div class="service-hero-image">
+                    <img src="images/hero.jpg" alt="Портфолио промышленного альпинизма — выполненные проекты Альпсила" loading="eager">
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== PORTFOLIO GRID ========== -->
+        <section class="service-content" id="portfolio-grid">
+            <div class="container">
+                <h2 style="text-align:center; margin-bottom: 0.5rem;">Наши проекты</h2>
+                <p style="text-align:center; color: var(--text-muted, #8a8aa0); max-width: 700px; margin: 0 auto 2rem;">Ниже представлены избранные объекты, на которых работали специалисты Альпсила. Каждый проект выполнен с соблюдением всех требований безопасности и стандартов качества.</p>
+
+                <div class="portfolio-grid">
+
+                    <!-- Проект 1: Москва-Сити -->
+                    <div class="portfolio-card">
+                        <div class="portfolio-card-image">
+                            <img src="images/portfolio-moscow-city.jpg" alt="Мытьё фасадов БЦ Москва-Сити" loading="lazy">
+                        </div>
+                        <div class="portfolio-card-body">
+                            <span class="portfolio-card-badge">Мытьё фасадов</span>
+                            <div class="portfolio-card-title">БЦ «Москва-Сити»</div>
+                            <div class="portfolio-card-meta">
+                                <span><strong>Адрес:</strong> Пресненская наб., ММДЦ «Москва-Сити»</span>
+                                <span><strong>Объём:</strong> 12 000 м²</span>
+                                <span><strong>Срок:</strong> март 2025</span>
+                            </div>
+                            <p class="portfolio-card-desc">Комплексная мойка фасадного остекления нескольких башен делового центра. Работы выполнялись на высоте до 300 м с применением спусковых систем и специализированных моющих составов для стеклопакетов. Бригада из 12 альпинистов завершила проект за 18 рабочих дней.</p>
+                        </div>
+                    </div>
+
+                    <!-- Проект 2: Авиапарк -->
+                    <div class="portfolio-card">
+                        <div class="portfolio-card-image">
+                            <img src="images/portfolio-aviapark.jpg" alt="Герметизация швов ТЦ Авиапарк" loading="lazy">
+                        </div>
+                        <div class="portfolio-card-body">
+                            <span class="portfolio-card-badge">Герметизация швов</span>
+                            <div class="portfolio-card-title">ТЦ «Авиапарк»</div>
+                            <div class="portfolio-card-meta">
+                                <span><strong>Адрес:</strong> Ходынский бульвар, 4</span>
+                                <span><strong>Объём:</strong> 3 500 п.м.</span>
+                                <span><strong>Срок:</strong> февраль 2025</span>
+                            </div>
+                            <p class="portfolio-card-desc">Герметизация деформационных швов фасада крупнейшего торгового центра Европы. Использовалась технология «тёплый шов» с применением полиуретановых герметиков. Работы проводились в ночное время без остановки деятельности ТЦ.</p>
+                        </div>
+                    </div>
+
+                    <!-- Проект 3: Сердце Столицы -->
+                    <div class="portfolio-card">
+                        <div class="portfolio-card-image">
+                            <img src="images/portfolio-serdce.jpg" alt="Утепление фасада ЖК Сердце Столицы" loading="lazy">
+                        </div>
+                        <div class="portfolio-card-body">
+                            <span class="portfolio-card-badge">Утепление фасада</span>
+                            <div class="portfolio-card-title">ЖК «Сердце Столицы»</div>
+                            <div class="portfolio-card-meta">
+                                <span><strong>Адрес:</strong> Шелепихинская наб., 34</span>
+                                <span><strong>Объём:</strong> 8 000 м²</span>
+                                <span><strong>Срок:</strong> декабрь 2024</span>
+                            </div>
+                            <p class="portfolio-card-desc">Наружное утепление фасадов жилого комплекса бизнес-класса. Монтаж теплоизоляционных плит с последующей штукатуркой и покраской. Работы выполнялись на высоте до 75 м поэтапно, без ограничения доступа жильцов.</p>
+                        </div>
+                    </div>
+
+                    <!-- Проект 4: Завод Кристалл -->
+                    <div class="portfolio-card">
+                        <div class="portfolio-card-image">
+                            <img src="images/portfolio-factory.jpg" alt="Покраска дымовых труб завода Кристалл" loading="lazy">
+                        </div>
+                        <div class="portfolio-card-body">
+                            <span class="portfolio-card-badge">Покраска конструкций</span>
+                            <div class="portfolio-card-title">Завод «Кристалл»</div>
+                            <div class="portfolio-card-meta">
+                                <span><strong>Адрес:</strong> Самокатная ул., 4</span>
+                                <span><strong>Объём:</strong> высота 80 м</span>
+                                <span><strong>Срок:</strong> ноябрь 2024</span>
+                            </div>
+                            <p class="portfolio-card-desc">Антикоррозийная обработка и покраска двух дымовых труб промышленного предприятия. Перед покраской выполнена пескоструйная очистка поверхности. Нанесено 3 слоя промышленной краски с маркировочными полосами по требованиям авиабезопасности.</p>
+                        </div>
+                    </div>
+
+                    <!-- Проект 5: ГКБ им. Боткина -->
+                    <div class="portfolio-card">
+                        <div class="portfolio-card-image">
+                            <img src="images/portfolio-hospital.jpg" alt="Ремонт фасада ГКБ им. Боткина" loading="lazy">
+                        </div>
+                        <div class="portfolio-card-body">
+                            <span class="portfolio-card-badge">Ремонт фасада</span>
+                            <div class="portfolio-card-title">ГКБ им. Боткина</div>
+                            <div class="portfolio-card-meta">
+                                <span><strong>Адрес:</strong> 2-й Боткинский пр., 5</span>
+                                <span><strong>Объём:</strong> 4 500 м²</span>
+                                <span><strong>Срок:</strong> октябрь 2024</span>
+                            </div>
+                            <p class="portfolio-card-desc">Комплексный ремонт фасада корпуса городской клинической больницы. Выполнена заделка трещин, восстановление штукатурного слоя, грунтовка и покраска. Работы велись без остановки работы медицинского учреждения с соблюдением санитарных норм.</p>
+                        </div>
+                    </div>
+
+                    <!-- Проект 6: ЖК Водный -->
+                    <div class="portfolio-card">
+                        <div class="portfolio-card-image">
+                            <img src="images/service-mounting.jpg" alt="Монтаж кондиционеров ЖК Водный" loading="lazy">
+                        </div>
+                        <div class="portfolio-card-body">
+                            <span class="portfolio-card-badge">Монтаж оборудования</span>
+                            <div class="portfolio-card-title">ЖК «Водный»</div>
+                            <div class="portfolio-card-meta">
+                                <span><strong>Адрес:</strong> Головинское ш., 5</span>
+                                <span><strong>Объём:</strong> 120 кондиционеров</span>
+                                <span><strong>Срок:</strong> сентябрь 2024</span>
+                            </div>
+                            <p class="portfolio-card-desc">Монтаж наружных блоков кондиционеров на фасаде жилого комплекса методом промышленного альпинизма. Установка кронштейнов, прокладка фреонопроводов, подключение и пусконаладка. Все работы согласованы с управляющей компанией.</p>
+                        </div>
+                    </div>
+
+                    <!-- Проект 7: БЦ Белая Площадь -->
+                    <div class="portfolio-card">
+                        <div class="portfolio-card-image">
+                            <img src="images/service-wash.jpg" alt="Мойка остекления БЦ Белая Площадь" loading="lazy">
+                        </div>
+                        <div class="portfolio-card-body">
+                            <span class="portfolio-card-badge">Мойка остекления</span>
+                            <div class="portfolio-card-title">БЦ «Белая Площадь»</div>
+                            <div class="portfolio-card-meta">
+                                <span><strong>Адрес:</strong> Бутырский Вал, 10</span>
+                                <span><strong>Объём:</strong> 6 000 м²</span>
+                                <span><strong>Срок:</strong> август 2024</span>
+                            </div>
+                            <p class="portfolio-card-desc">Профессиональная мойка панорамного остекления бизнес-центра класса А. Применялись осмотические системы очистки воды и безворсовые микрофибровые инструменты. Результат — идеальная прозрачность стекла без разводов и повреждений покрытия.</p>
+                        </div>
+                    </div>
+
+                    <!-- Проект 8: Школа №1234 -->
+                    <div class="portfolio-card">
+                        <div class="portfolio-card-image">
+                            <img src="images/service-snow.jpg" alt="Уборка снега с кровли школы на Арбате" loading="lazy">
+                        </div>
+                        <div class="portfolio-card-body">
+                            <span class="portfolio-card-badge">Зимнее обслуживание</span>
+                            <div class="portfolio-card-title">Школа №1234, Арбат</div>
+                            <div class="portfolio-card-meta">
+                                <span><strong>Адрес:</strong> Арбат, 20</span>
+                                <span><strong>Объём:</strong> 2 000 м²</span>
+                                <span><strong>Срок:</strong> январь 2025</span>
+                            </div>
+                            <p class="portfolio-card-desc">Экстренная уборка снега и наледи с кровли образовательного учреждения после сильных снегопадов. Удаление сосулек, очистка водостоков, обработка противообледенительными составами. Работы выполнены за 1 день с полным ограждением зоны безопасности.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ========== STATS ========== -->
+                <div class="portfolio-stats">
+                    <div class="portfolio-stat-item">
+                        <h3>2400+</h3>
+                        <p>выполненных объектов</p>
+                    </div>
+                    <div class="portfolio-stat-item">
+                        <h3>14+</h3>
+                        <p>лет на рынке</p>
+                    </div>
+                    <div class="portfolio-stat-item">
+                        <h3>0</h3>
+                        <p>несчастных случаев</p>
+                    </div>
+                </div>
+
+                <!-- ========== CTA ========== -->
+                <div class="cta-block">
+                    <h3>Нужна бесплатная консультация?</h3>
+                    <p>Расскажите о вашем объекте — мы подготовим коммерческое предложение с точными сроками и стоимостью. Выезд специалиста для оценки — бесплатно.</p>
+                    <a href="tel:+79952069193" class="btn btn-primary">+7 (995) 206-91-93</a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer" id="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="/" class="logo">
+                        <div class="logo-icon"><img src="фавикон.png" alt="Альпсила логотип"></div>
+                        <div class="logo-text">
+                            <div class="logo-name">Альпсила</div>
+                            <div class="logo-tagline">Промышленный альпинизм</div>
+                        </div>
+                    </a>
+                    <p>Профессиональные высотные работы в Москве и Московской области с 2010 года.</p>
+                </div>
+                <div>
+                    <h4>Услуги</h4>
+                    <ul class="footer-links">
+                        <li><a href="uslugi/germetizaciya-shvov.html">Герметизация швов</a></li>
+                        <li><a href="uslugi/moyka-okon.html">Мойка окон</a></li>
+                        <li><a href="uslugi/fasadnye-raboty.html">Фасадные работы</a></li>
+                        <li><a href="uslugi/uteplenie-fasadov.html">Утепление фасадов</a></li>
+                        <li><a href="uslugi/pokraska-metallokonstrukcij.html">Покраска</a></li>
+                        <li><a href="uslugi/montazh-metallokonstrukcij.html">Монтаж</a></li>
+                        <li><a href="uslugi/krovelnye-raboty.html">Кровельные работы</a></li>
+                        <li><a href="uslugi/zimnee-obsluzhivanie.html">Зимнее обслуживание</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Информация</h4>
+                    <ul class="footer-links">
+                        <li><a href="/#about">О компании</a></li>
+                        <li><a href="portfolio.html">Портфолио</a></li>
+                        <li><a href="/#pricing">Цены</a></li>
+                        <li><a href="/#reviews">Отзывы</a></li>
+                        <li><a href="blog/">Блог</a></li>
+                        <li><a href="licenzii.html">Лицензии</a></li>
+                        <li><a href="/#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Контакты</h4>
+                    <div class="footer-contact-item"><span class="icon">📍</span><span>г. Москва</span></div>
+                    <div class="footer-contact-item"><span class="icon">📞</span><span><a href="tel:+79952069193" style="color: var(--accent);">+7 (995) 206-91-93</a></span></div>
+                    <div class="footer-contact-item"><span class="icon">📧</span><span><a href="mailto:alpsila63@gmail.com" style="color: var(--accent);">alpsila63@gmail.com</a></span></div>
+                    <div class="footer-contact-item"><span class="icon">🕐</span><span>Ежедневно 08:00 — 22:00</span></div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2010–2026 Альпсила. Все права защищены.</span>
+                <span><a href="#">Политика конфиденциальности</a> &bull; <a href="blog/">Блог</a> &bull; <a href="#">Карта сайта</a></span>
+            </div>
+        </div>
+    </footer>
+    <a href="#" class="back-to-top" id="backToTop" aria-label="Наверх">&uarr;</a>
+    <div class="phone-widget"><div class="phone-pulse"></div><a href="tel:+79952069193" class="phone-btn" aria-label="Позвонить">📞</a></div>
+    <script src="js/main.js"></script>
+</body>
+</html>

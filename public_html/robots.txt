@@ -1,0 +1,31 @@
+User-agent: *
+Allow: /
+Disallow: /.well-known/
+Disallow: /.claude/
+Disallow: /search
+Disallow: /*?*
+
+Host: alpsila.ru
+Sitemap: https://alpsila.ru/sitemap.xml
+
+# AI Crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Anthropic-ai
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: YouBot
+Allow: /
