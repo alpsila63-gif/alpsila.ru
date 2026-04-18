@@ -89,24 +89,60 @@ if (particlesContainer) {
     }
 }
 
-// Form submission
+// Form submission — отправка через FormSubmit AJAX (письмо на alpsila63@gmail.com)
 const contactForm = document.getElementById('contactForm');
 if (contactForm) {
-    contactForm.addEventListener('submit', function(e) {
+    contactForm.addEventListener('submit', async function(e) {
         e.preventDefault();
         const btn = this.querySelector('button[type="submit"]');
         const originalText = btn.innerHTML;
+        const originalBg = btn.style.background;
 
-        btn.innerHTML = '✓ Заявка отправлена!';
-        btn.style.background = 'var(--success)';
-        btn.style.boxShadow = '0 4px 20px rgba(46, 160, 67, 0.4)';
+        // Блокируем повторные клики и показываем отправку
+        btn.disabled = true;
+        btn.innerHTML = 'Отправляем...';
 
-        setTimeout(() => {
-            btn.innerHTML = originalText;
-            btn.style.background = '';
-            btn.style.boxShadow = '';
+        try {
+            const formData = new FormData(this);
+            // honeypot: если бот заполнил — не отправляем
+            if (formData.get('_honey')) {
+                throw new Error('spam');
+            }
+
+            // FormSubmit AJAX endpoint — возвращает JSON, не перенаправляет
+            const response = await fetch('https://formsubmit.co/ajax/alpsila63@gmail.com', {
+                method: 'POST',
+                headers: { 'Accept': 'application/json' },
+                body: formData
+            });
+
+            if (!response.ok) throw new Error('network');
+            const data = await response.json();
+            if (data.success !== 'true' && data.success !== true) throw new Error('service');
+
+            // Успех
+            btn.innerHTML = '✓ Заявка отправлена!';
+            btn.style.background = 'var(--success)';
+            btn.style.boxShadow = '0 4px 20px rgba(46, 160, 67, 0.4)';
             this.reset();
-        }, 3000);
+
+            // Отправка события в Яндекс.Метрику (если установлена)
+            if (typeof ym === 'function') {
+                ym(107096293, 'reachGoal', 'form_submit');
+            }
+        } catch (err) {
+            // Ошибка — просим позвонить
+            btn.innerHTML = '✗ Ошибка. Позвоните +7 (995) 206-91-93';
+            btn.style.background = '#d33';
+            console.error('Form submit error:', err);
+        } finally {
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.style.background = originalBg;
+                btn.style.boxShadow = '';
+                btn.disabled = false;
+            }, 5000);
+        }
     });
 }
 

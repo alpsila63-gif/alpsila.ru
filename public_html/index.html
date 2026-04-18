@@ -980,7 +980,15 @@
                         <h3>📝 Оставить заявку</h3>
                         <p>Заполните форму и получите расчёт</p>
 
-                        <form id="contactForm" action="#" method="POST">
+                        <form id="contactForm" action="https://formsubmit.co/alpsila63@gmail.com" method="POST">
+                            <!-- FormSubmit настройки -->
+                            <input type="hidden" name="_subject" value="Новая заявка с сайта alpsila.ru">
+                            <input type="hidden" name="_captcha" value="false">
+                            <input type="hidden" name="_template" value="table">
+                            <input type="hidden" name="_next" value="https://alpsila.ru/thanks.html">
+                            <!-- honeypot против ботов -->
+                            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
                             <div class="form-row">
                                 <div class="form-group">
                                     <input type="text" name="name" placeholder="Ваше имя *" required aria-label="Имя">
@@ -997,16 +1005,16 @@
                             <div class="form-group">
                                 <select name="service" aria-label="Тип услуги">
                                     <option value="" disabled selected>Выберите услугу</option>
-                                    <option value="washing">Мытьё фасадов</option>
-                                    <option value="sealing">Герметизация швов</option>
-                                    <option value="insulation">Утепление фасадов</option>
-                                    <option value="painting">Покраска фасадов</option>
-                                    <option value="mounting">Монтажные работы</option>
-                                    <option value="snow">Уборка снега</option>
-                                    <option value="repair">Ремонт фасадов</option>
-                                    <option value="hydro">Гидроизоляция</option>
-                                    <option value="light">Монтаж подсветки</option>
-                                    <option value="other">Другое</option>
+                                    <option value="Мытьё фасадов">Мытьё фасадов</option>
+                                    <option value="Герметизация швов">Герметизация швов</option>
+                                    <option value="Утепление фасадов">Утепление фасадов</option>
+                                    <option value="Покраска фасадов">Покраска фасадов</option>
+                                    <option value="Монтажные работы">Монтажные работы</option>
+                                    <option value="Уборка снега">Уборка снега</option>
+                                    <option value="Ремонт фасадов">Ремонт фасадов</option>
+                                    <option value="Гидроизоляция">Гидроизоляция</option>
+                                    <option value="Монтаж подсветки">Монтаж подсветки</option>
+                                    <option value="Другое">Другое</option>
                                 </select>
                             </div>
 
